@@ -1,43 +1,54 @@
 <template>
 
-  <section class="is-flex is-flex-direction-column"
+  <section class="flex flex-direction-column"
+    :class="theme == 'dark' ? 'dark-theme' : 'light-theme'"
     style="height: 100%;">
 
-    <div class="is-flex is-flex-direction-column is-flex-grow-1">
-      <div class="columns is-mobile mb-2 p-0 is-vcentered is-flex-grow-0">
+    <div class="flex flex-direction-column flex-grow-1">
+      <div class="flex flex-nowrap mb-sm p-none flex-grow-0">
 
         <div v-if="!hideToday && area.view !== 'Schedule'"
-          class="column m-0 p-0 is-narrow">
-          <button class="button"
+          class="m-none p-none flex-grow-0">
+          <button class="btn h-full"
             @click="handleTodayClick">
             Today
           </button>
         </div>
 
         <div v-if="!hideArrows && area.view !== 'Schedule'"
-          class="column m-0 p-0 is-narrow">
-          <div class="buttons has-addons">
-            <button class="button"
+          class="m-none p-none flex-grow-0">
+          <div class="flex">
+            <button class="btn h-full"
               title="Previous"
               @click="handlePreviousClick">
-              <span class="icon">
-                <span class="material-symbols-outlined"
-                  aria-hidden="true">chevron_left</span>
+              <span>
+                <svg xmlns="http://www.w3.org/2000/svg"
+                  height="24px"
+                  viewBox="0 -960 960 960"
+                  width="24px"
+                  fill="#e8eaed">
+                  <path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z" />
+                </svg>
               </span>
             </button>
-            <button class="button"
+            <button class="btn h-full"
               title="Next"
               @click="handleNextClick">
-              <span class="icon">
-                <span class="material-symbols-outlined"
-                  aria-hidden="true">chevron_right</span>
+              <span>
+                <svg xmlns="http://www.w3.org/2000/svg"
+                  height="24px"
+                  viewBox="0 -960 960 960"
+                  width="24px"
+                  fill="#e8eaed">
+                  <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
+                </svg>
               </span>
             </button>
           </div>
         </div>
 
         <div v-if="!hideTitle"
-          class="column subtitle m-0 py-0 px-2">
+          class="col text-lg m-none px-md">
           <span v-if="area.view !== 'Schedule'">
             <span v-if="area.view !== 'Year'">{{ monthDisplay }} </span> <span>{{ area.year }}</span>
           </span>
@@ -50,31 +61,30 @@
         </div>
 
         <div v-if="!hideView"
-          class="column m-0 p-0 is-narrow">
-          <div class="select">
-            <select :value="area.view"
-              @change="handleViewChange">
-              <option>Week</option>
-              <option>Month</option>
-              <option>Year</option>
-              <option>Schedule</option>
-            </select>
-          </div>
+          class="col m-none p-none flex-grow-0">
+          <select class="fld h-full"
+            :value="area.view"
+            @change="handleViewChange">
+            <option>Week</option>
+            <option>Month</option>
+            <option>Year</option>
+            <option>Schedule</option>
+          </select>
         </div>
 
       </div>
 
       <!-- WEEK | MONTH -->
       <div v-if="area.view === 'Week' || area.view === 'Month'"
-        class="columns is-mobile m-0 p-0 is-flex-grow-0">
+        class="flex flex-nowrap m-none p-none flex-grow-0">
 
-        <div class="column m-0 p-0 has-text-centered">Sun</div>
-        <div class="column m-0 p-0 has-text-centered">Mon</div>
-        <div class="column m-0 p-0 has-text-centered">Tue</div>
-        <div class="column m-0 p-0 has-text-centered">Wed</div>
-        <div class="column m-0 p-0 has-text-centered">Thu</div>
-        <div class="column m-0 p-0 has-text-centered">Fri</div>
-        <div class="column m-0 p-0 has-text-centered">Sat</div>
+        <div class="col m-none p-none text-center">Sun</div>
+        <div class="col m-none p-none text-center">Mon</div>
+        <div class="col m-none p-none text-center">Tue</div>
+        <div class="col m-none p-none text-center">Wed</div>
+        <div class="col m-none p-none text-center">Thu</div>
+        <div class="col m-none p-none text-center">Fri</div>
+        <div class="col m-none p-none text-center">Sat</div>
 
       </div>
 
@@ -82,15 +92,16 @@
       <div v-if="area.view === 'Week' || area.view === 'Month'"
         v-for="week in weeks"
         :key="week[0].getTime()"
-        class="columns is-mobile m-0 p-0 is-flex-grow-1">
+        class="flex flex-nowrap m-none p-none flex-grow-1">
 
-        <div v-for="day in week"
+        <div v-for="day in
+          week"
           :key="day.getTime()"
-          class="column m-0 p-0 light-border is-clickable"
+          class="col m-none p-none light-border action"
           tabindex="0"
           @click="handleDayClick(day)"
           @keydown.stop="handleDayKeydown($event, day)">
-          <p class="m-0 p-1 has-text-right"
+          <p class="m-none p-1 has-text-right"
             style="user-select: none;">
             <span :class="{ 'tag is-primary': day.getTime() === today.getTime() }">
               {{ day.getDate() }}
@@ -99,13 +110,13 @@
           <article>
 
             <span v-for="evt in getEventsByDay(day)"
-              class="tag is-clickable"
+              class="tag action"
               :class="evt.color || 'is-link'"
               style="width: 100%; height: auto; white-space: pre-wrap;"
               tabindex="0"
               @click.stop="handleEventClick(evt)"
               @keydown.stop="handleEventKeydown($event, evt)">
-              <span class="is-flex is-flex-direction-column has-text-centered">
+              <span class="flex flex-direction-column text-center">
                 <span>
                   {{ evt.title }}
                 </span>
@@ -122,15 +133,15 @@
 
       <!-- YEAR -->
       <div v-if="area.view === 'Year'"
-        class="columns is-multiline m-0 p-0 is-flex-grow-1">
+        class="flex is-multiline m-none p-none flex-grow-1">
 
         <div v-for="(month, num) in shortMonths"
           :key="month"
-          class="column is-3 m-0 p-0 light-border is-clickable"
+          class="col is-3 m-none p-none light-border action"
           tabindex="0"
           @click="handleMonthClick(num)"
           @keydown.stop="handleMonthKeydown($event, num)">
-          <p class="m-0 p-1 has-text-right"
+          <p class="m-none p-1 has-text-right"
             style="user-select: none;">
             <span :class="{ 'tag is-primary': Number(num) === today.getMonth() }">
               {{ month }}
@@ -139,13 +150,13 @@
           <article>
 
             <span v-for="evt in getEventsByMonth(area.year, num)"
-              class="tag is-clickable"
+              class="tag action"
               :class="evt.color || 'is-link'"
               style="width: 100%; height: auto; white-space: pre-wrap;"
               tabindex="0"
               @click.stop="handleEventClick(evt)"
               @keydown.stop="handleEventKeydown($event, evt)">
-              <span class="is-flex is-flex-direction-column has-text-centered">
+              <span class="flex flex-direction-column text-center">
                 <span>
                   {{ evt.title }}
                 </span>
@@ -163,23 +174,23 @@
       <div v-if="area.view === 'Schedule'">
         <article v-for="day in schedule"
           :key="day.key">
-          <div class="columns mb-0 p-0">
+          <div class="flex mb-none p-none">
 
-            <div class="column is-2 p-0">
-              <p class="subtitle is-6 mb-0">
+            <div class="col is-2 p-none">
+              <p class="subtitle is-6 mb-none">
                 {{ fullDateFormat(day.date) }}
               </p>
             </div>
-            <div class="column p-0">
+            <div class="col p-none">
               <p v-for="evt in day.events"
                 :key="evt.id">
-                <span class="tag is-clickable"
+                <span class="tag action"
                   :class="evt.color || 'is-link'"
                   style="width: 100%; height: auto; white-space: pre-wrap;"
                   tabindex="0"
                   @click.stop="handleEventClick(evt)"
                   @keydown.stop="handleEventKeydown($event, evt)">
-                  <span class="is-flex is-flex-direction-column has-text-centered">
+                  <span class="flex flex-direction-column text-center">
                     <span>
                       {{ evt.title }}
                     </span>
@@ -193,7 +204,6 @@
           </div>
 
           <hr>
-          <!-- TODO: 'load more' button -->
         </article>
 
       </div>
@@ -203,11 +213,190 @@
 
 </template>
 
-<style>
-/* 
-  .app-calendar-day:focus {
-    background: ;
-  } */
+<style scoped>
+.dark-theme {
+  --red: red;
+  --green: green;
+  --dark: whitesmoke;
+  --light: darkgray;
+  --white: black;
+}
+
+.light-theme {
+  --red: darkred;
+  --green: darkgreen;
+  --dark: #333333;
+  --light: lightgray;
+  --white: white;
+}
+
+.colors {
+  background-color: whitesmoke;
+}
+
+.box {
+  padding: 1.25rem;
+}
+
+.text-green {
+  color: var(--green);
+}
+
+.svg-green {
+  fill: var(--green);
+}
+
+.text-red {
+  color: var(--red);
+}
+
+.svg-red {
+  fill: var(--red);
+}
+
+.text-dark {
+  color: var(--dark);
+}
+
+.svg-dark {
+  fill: var(--dark);
+}
+
+.text-bold {
+  font-weight: bold;
+}
+
+.btn {
+  background-color: var(--white);
+  border: 1px solid var(--light);
+  padding: 2px;
+}
+
+.btn-white {
+  border: 1px solid transparent;
+  padding: 2px;
+}
+
+.fld {
+  background-color: var(--white);
+  border: 1px solid var(--light);
+  padding: 2px;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.bg-white {
+  background-color: var(--white);
+}
+
+.corners {
+  border-radius: 6px;
+}
+
+.p-none {
+  padding: 0;
+}
+
+.p-sm {
+  padding: .25rem;
+}
+
+.pb-sm {
+  padding-bottom: .25rem;
+}
+
+.p-md {
+  padding: .75rem;
+}
+
+.px-md {
+  padding-left: .75rem;
+  padding-right: .75rem;
+}
+
+.p-lg {
+  padding: 1.5rem;
+}
+
+.m-none {
+  margin: 0;
+}
+
+.mb-none {
+  margin-bottom: 0;
+}
+
+.mb-sm {
+  margin-bottom: .25rem;
+}
+
+.mb-md {
+  margin-bottom: .75rem;
+}
+
+.light-border {
+  border: 1px solid var(--light);
+}
+
+.flex {
+  display: flex;
+}
+
+.col {
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+}
+
+.flex-vert-center {
+  align-items: center;
+}
+
+.flex-direction-column {
+  flex-direction: column;
+}
+
+.flex-nowrap {
+  flex-wrap: nowrap;
+}
+
+.flex-justify-center {
+  justify-content: center;
+}
+
+.flex-justify-between {
+  justify-content: space-between;
+}
+
+.flex-align-center {
+  align-items: center;
+}
+
+.flex-grow-1 {
+  flex-grow: 1;
+}
+
+.flex-grow-0 {
+  flex-grow: 0;
+}
+
+.text-sm {
+  font-size: .75rem;
+}
+
+.text-lg {
+  font-size: 1.5rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.action {
+  cursor: pointer;
+}
 </style>
 
 <script setup lang="ts">
@@ -223,7 +412,7 @@ interface AppCalendarAreaState {
   week: number;
 };
 
-interface AppCalendarEvent {
+export interface AppCalendarEvent {
   id: string;
   start: string;
   title: string;
@@ -234,6 +423,7 @@ interface AppCalendarEvent {
 type AppCalendarMonthNumber = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
 
 const props = defineProps({
+  theme: String as PropType<'light' | 'dark'>,
   view: {
     type: String as PropType<AppCalendarAreaState['view']>,
     default: 'Month'
@@ -263,13 +453,48 @@ const props = defineProps({
 const emit = defineEmits(['update:view', 'update:year', 'update:month', 'update:week', 'day-click', 'month-click', 'event-click']);
 
 const adt = {
-  add: () => {},
-  toYearMonthDate: () => {},
-  fromString: () => {},
-  diff: () => {},
+  add: (dt: Date, { days }: { days: number }) => {
+    const date = new Date(dt);
+    date.setDate(date.getDate() + (days));
+    return date;
+  },
+  toYearMonthDay: (dt: Date) => {
+    const year = dt.getFullYear();
+    const month = String(dt.getMonth() + 1).padStart(2, '0');
+    const day = String(dt.getDate()).padStart(2, '0');
 
-  startOfWeek: () => {},
-  endOfWeek: () => {},
+    return `${year}-${month}-${day}`;
+  },
+  fromString: (str: string) => {
+    const dt = new Date(str);
+    return dt;
+  },
+  diff: (one: Date, two: Date) => {
+    const larger = one > two ? one : two;
+    const smaller = one < two ? one : two;
+
+    const utcL = Date.UTC(larger.getFullYear(), larger.getMonth(), larger.getDate());
+    const utcS = Date.UTC(smaller.getFullYear(), smaller.getMonth(), smaller.getDate());
+
+    const milliseconds = utcL - utcS;
+    const seconds = parseFloat((milliseconds / 1000).toFixed(2));
+    const minutes = parseFloat((seconds / 60).toFixed(2));
+    const hours = parseFloat((minutes / 60).toFixed(2));
+    const days = parseFloat((hours / 24).toFixed(2));
+
+    return { days, hours, minutes, seconds, milliseconds };
+  },
+
+  startOfWeek: (dt: Date) => {
+    const st = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    st.setDate(dt.getDate() - dt.getDay());
+    return st;
+  },
+  endOfWeek: (dt: Date) => {
+    const end = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    end.setDate(dt.getDate() + (6 - dt.getDay()));
+    return end;
+  },
 };
 
 const t = new Date();
@@ -596,15 +821,15 @@ const handleNextClick = () => {
   }
 };
 
-const handleViewChange = (e: InputEvent) => {
-  if (e.target instanceof HTMLSelectElement)  {
+const handleViewChange = (e: Event) => {
+  if (e.target instanceof HTMLSelectElement) {
     const val = e.target.value as AppCalendarAreaState['view'];
     if (area.view === 'Month' && val === 'Week' && area.month === today.getMonth()) {
       goToThisWeek();
     }
-  
+
     area.view = val;
-  
+
     emit('update:view', val);
   }
 };

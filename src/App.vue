@@ -48,12 +48,19 @@
       </div>
       <hr style="margin-top: .75rem; margin-bottom: 1.25rem;">
 
+      <AppCalendar :events="events"
+      :theme="darkTheme ? 'dark' : 'light'"
+      @day-click="handleDayClick"
+      @event-click="handleEventClick"
+      @month-click="handleMonthClick"></AppCalendar>
+      
+      <hr style="margin-top: .75rem; margin-bottom: 1.25rem;">
+
       <ul style="width: 100%; list-style: none; word-break: break-all;">
-        <li v-for="(evt, i) in events"
-          :key="i">{{ i }} - {{ evt }}</li>
+        <li v-for="(lg, i) in logs"
+          :key="i">{{ i }} - {{ lg }}</li>
       </ul>
     </section>
-
   </main>
 
 </template>
@@ -87,14 +94,21 @@
 </style>
 
 <script setup lang="ts">
+import AppCalendar from './AppCalendar.vue';
 import { ref } from 'vue';
 import type { Ref } from 'vue';
+import type { AppCalendarEvent } from './AppCalendar.vue';
 
-const events: Ref<string[]> = ref([]);
+const logs: Ref<string[]> = ref([]);
 const darkTheme = ref(true);
 
-const reset = () => events.value = [];
+const reset = () => logs.value = [];
 const toggleTheme = () => darkTheme.value = !darkTheme.value;
 
+const events: Ref<AppCalendarEvent[]> = ref([]);
+
+const handleDayClick = (e: Date) => logs.value.push(`Day click: ${JSON.stringify(e)}`);
+const handleEventClick = (e: AppCalendarEvent) => logs.value.push(`Event click: ${JSON.stringify(e)}`);
+const handleMonthClick = (e: number) => logs.value.push(`Month click: ${JSON.stringify(e)}`);
 
 </script>
