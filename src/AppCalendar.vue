@@ -2,13 +2,13 @@
 
   <section class="flex flex-direction-column bg-primary"
     :class="theme == 'dark' ? 'dark-theme' : 'light-theme'"
-    style="height: 100%;">
+    style="height: 100%; min-width: 336px;">
 
     <div class="flex flex-direction-column flex-grow-1">
       <div class="flex flex-nowrap mb-sm p-none flex-grow-0">
 
         <div v-if="!hideToday && area.view !== 'Schedule'"
-          class="m-none p-none flex-grow-0">
+          class="m-none p-none flex-grow-0 h-full">
           <button class="btn h-full"
             @click="handleTodayClick">
             Today
@@ -16,17 +16,16 @@
         </div>
 
         <div v-if="!hideArrows && area.view !== 'Schedule'"
-          class="m-none p-none flex-grow-0">
-          <div class="flex">
+          class="m-none p-none flex-grow-0 h-full">
+          <div class="flex h-full">
             <button class="btn h-full"
               title="Previous"
               @click="handlePreviousClick">
-              <span>
+              <span style="fill: var(--font-color)">
                 <svg xmlns="http://www.w3.org/2000/svg"
                   height="24px"
                   viewBox="0 -960 960 960"
-                  width="24px"
-                  fill="#e8eaed">
+                  width="24px">
                   <path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z" />
                 </svg>
               </span>
@@ -34,12 +33,11 @@
             <button class="btn h-full"
               title="Next"
               @click="handleNextClick">
-              <span>
+              <span style="fill: var(--font-color)">
                 <svg xmlns="http://www.w3.org/2000/svg"
                   height="24px"
                   viewBox="0 -960 960 960"
-                  width="24px"
-                  fill="#e8eaed">
+                  width="24px">
                   <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
                 </svg>
               </span>
@@ -48,7 +46,7 @@
         </div>
 
         <div v-if="!hideTitle"
-          class="col text-lg m-none px-md">
+          class="col text-lg m-none px-md h-full">
           <span v-if="area.view !== 'Schedule'">
             <span v-if="area.view !== 'Year'">{{ monthDisplay }} </span> <span>{{ area.year }}</span>
           </span>
@@ -61,7 +59,7 @@
         </div>
 
         <div v-if="!hideView"
-          class="col m-none p-none flex-grow-0">
+          class="col m-none p-none flex-grow-0 h-full">
           <select class="fld h-full"
             :value="area.view"
             @change="handleViewChange">
@@ -143,7 +141,7 @@
           @keydown.stop="handleMonthKeydown($event, num)">
           <p class="m-none p-1 has-text-right"
             style="user-select: none;">
-            <span :class="{ 'event bg-teal': Number(num) === today.getMonth() }">
+            <span :class="{ 'event bg-teal': area.year === today.getFullYear() && Number(num) === today.getMonth() }">
               {{ month }}
             </span>
           </p>
@@ -182,9 +180,9 @@
               </p>
             </div>
             <div class="col p-none">
-              <p v-for="evt in day.events"
+              <div v-for="evt in day.events"
                 :key="evt.id">
-                <span class="event action"
+                <div class="event action"
                   :class="evt.color || 'bg-blue'"
                   style="width: 100%; height: auto; white-space: pre-wrap;"
                   tabindex="0"
@@ -198,8 +196,8 @@
                       {{ evt.subtitle }}
                     </span>
                   </span>
-                </span>
-              </p>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -553,12 +551,8 @@ const adt = {
     date.setDate(date.getDate() + (days));
     return date;
   },
-  toYearMonthDay: (dt: Date) => {
-    const year = dt.getFullYear();
-    const month = String(dt.getMonth() + 1).padStart(2, '0');
-    const day = String(dt.getDate()).padStart(2, '0');
-
-    return `${year}-${month}-${day}`;
+  toJSON: (dt: Date) => {
+    return dt.toJSON();
   },
   fromString: (str: string) => {
     const dt = new Date(str);
@@ -792,8 +786,10 @@ const handleTodayClick = () => {
 
 const schedule = computed(() => {
   // return ASC sorted array of dates with an array of the events for that day
-  const todayString = adt.toYearMonthDay(new Date());
-  const datestrings = [...new Set(sortedEvents.value.map(evt => adt.toYearMonthDay(adt.fromString(evt.start))))].filter(str => str > todayString);
+  const todayString = adt.toJSON(new Date());
+  const datestrings = [...new Set(sortedEvents.value.map(evt => adt.toJSON(adt.fromString(evt.start))))].filter(str => str > todayString);
+  console.log('events', props.events);
+  console.log('datestrings', datestrings);
 
   const sch = datestrings.map(dtstr => {
     const date = adt.fromString(dtstr);
@@ -806,6 +802,8 @@ const schedule = computed(() => {
       events,
     };
   });
+
+  console.log('sch', sch)
 
   return sch;
 });
