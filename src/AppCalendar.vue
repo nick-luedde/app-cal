@@ -228,12 +228,13 @@
   --teal-color: #0d7dba;
   --purple-color: #b86bff;
   --light-color: #3d3d3d;
+  --alt-font-color: #171717;
   --focus-border-color: #426Bff;
   --focus-shadow-color: rgba(66, 107, 255, 0.25);
 }
 
 .light-theme {
-  --primary-color: ghostwhite;
+  --primary-color: #fff;
   --secondary-color: #eee;
   --highlight-color: #eee;
   --font-color: #171717;
@@ -248,6 +249,7 @@
   --teal-color: #35647e;
   --purple-color: #9426fc;
   --light-color: #dbdbdb;
+  --alt-font-color: #fff;
   --focus-border-color: #485fc7;
   --focus-shadow-color: rgba(72, 95, 199, 0.25);
 }
@@ -271,47 +273,47 @@
 /* Colors to support */
 .bg-orange {
   background-color: var(--orange-color);
-  color: var(--font-color);
+  color: var(--alt-font-color);
 }
 
 .bg-red {
   background-color: var(--red-color);
-  color: var(--font-color);
+  color: var(--alt-font-color);
 }
 
 .bg-yellow {
   background-color: var(--yellow-color);
-  color: var(--font-color);
+  color: var(--alt-font-color);
 }
 
 .bg-green {
   background-color: var(--green-color);
-  color: var(--font-color);
+  color: var(--alt-font-color);
 }
 
 .bg-link {
   background-color: var(--link-color);
-  color: var(--font-color);
+  color: var(--alt-font-color);
 }
 
 .bg-blue {
   background-color: var(--blue-color);
-  color: var(--font-color);
+  color: var(--alt-font-color);
 }
 
 .bg-teal {
   background-color: var(--teal-color);
-  color: var(--font-color);
+  color: var(--alt-font-color);
 }
 
 .bg-purple {
   background-color: var(--purple-color);
-  color: var(--font-color);
+  color: var(--alt-font-color);
 }
 
 .bg-light {
   background-color: var(--light-color);
-  color: var(--font-color);
+  color: var(--alt-font-color);
 }
 
 .box {
@@ -335,7 +337,7 @@
 }
 
 .text-dark {
-  color: var(--font-color);
+  color: var(--alt-font-color);
 }
 
 .svg-dark {
