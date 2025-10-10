@@ -1,6 +1,6 @@
 <template>
 
-  <section class="flex flex-direction-column"
+  <section class="flex flex-direction-column bg-primary"
     :class="theme == 'dark' ? 'dark-theme' : 'light-theme'"
     style="height: 100%;">
 
@@ -103,15 +103,15 @@
           @keydown.stop="handleDayKeydown($event, day)">
           <p class="m-none p-1 has-text-right"
             style="user-select: none;">
-            <span :class="{ 'tag is-primary': day.getTime() === today.getTime() }">
+            <span :class="{ 'event bg-teal': day.getTime() === today.getTime() }">
               {{ day.getDate() }}
             </span>
           </p>
           <article>
 
-            <span v-for="evt in getEventsByDay(day)"
-              class="tag action"
-              :class="evt.color || 'is-link'"
+            <div v-for="evt in getEventsByDay(day)"
+              class="event action"
+              :class="evt.color || 'bg-blue'"
               style="width: 100%; height: auto; white-space: pre-wrap;"
               tabindex="0"
               @click.stop="handleEventClick(evt)"
@@ -124,7 +124,7 @@
                   {{ evt.subtitle }}
                 </span>
               </span>
-            </span>
+            </div>
 
           </article>
         </div>
@@ -133,25 +133,25 @@
 
       <!-- YEAR -->
       <div v-if="area.view === 'Year'"
-        class="flex is-multiline m-none p-none flex-grow-1">
+        class="flex flex-wrap m-none p-none flex-grow-1">
 
         <div v-for="(month, num) in shortMonths"
           :key="month"
-          class="col is-3 m-none p-none light-border action"
+          class="col-four m-none p-none light-border action"
           tabindex="0"
           @click="handleMonthClick(num)"
           @keydown.stop="handleMonthKeydown($event, num)">
           <p class="m-none p-1 has-text-right"
             style="user-select: none;">
-            <span :class="{ 'tag is-primary': Number(num) === today.getMonth() }">
+            <span :class="{ 'event bg-teal': Number(num) === today.getMonth() }">
               {{ month }}
             </span>
           </p>
           <article>
 
-            <span v-for="evt in getEventsByMonth(area.year, num)"
-              class="tag action"
-              :class="evt.color || 'is-link'"
+            <div v-for="evt in getEventsByMonth(area.year, num)"
+              class="event action"
+              :class="evt.color || 'bg-blue'"
               style="width: 100%; height: auto; white-space: pre-wrap;"
               tabindex="0"
               @click.stop="handleEventClick(evt)"
@@ -164,7 +164,7 @@
                   {{ evt.subtitle }}
                 </span>
               </span>
-            </span>
+            </div>
 
           </article>
         </div>
@@ -176,16 +176,16 @@
           :key="day.key">
           <div class="flex mb-none p-none">
 
-            <div class="col is-2 p-none">
-              <p class="subtitle is-6 mb-none">
+            <div class="col p-none">
+              <p class="subtitle text-md mb-none">
                 {{ fullDateFormat(day.date) }}
               </p>
             </div>
             <div class="col p-none">
               <p v-for="evt in day.events"
                 :key="evt.id">
-                <span class="tag action"
-                  :class="evt.color || 'is-link'"
+                <span class="event action"
+                  :class="evt.color || 'bg-blue'"
                   style="width: 100%; height: auto; white-space: pre-wrap;"
                   tabindex="0"
                   @click.stop="handleEventClick(evt)"
@@ -215,23 +215,105 @@
 
 <style scoped>
 .dark-theme {
-  --red: red;
-  --green: green;
-  --dark: whitesmoke;
-  --light: darkgray;
-  --white: black;
+  --primary-color: #171717;
+  --secondary-color: #333;
+  --highlight-color: #333;
+  --font-color: ghostwhite;
+  --label-color: rgb(200, 200, 200);
+  --soft-color: rgb(175, 175, 175);
+  --orange-color: #ef7521;
+  --red-color: #f91f52;
+  --yellow-color: #ffd100;
+  --green-color: #029736;
+  --link-color: #467cfb;
+  --blue-color: #7a8690;
+  --teal-color: #0d7dba;
+  --purple-color: #b86bff;
+  --light-color: #3d3d3d;
+  --focus-border-color: #426Bff;
+  --focus-shadow-color: rgba(66, 107, 255, 0.25);
 }
 
 .light-theme {
-  --red: darkred;
-  --green: darkgreen;
-  --dark: #333333;
-  --light: lightgray;
-  --white: white;
+  --primary-color: ghostwhite;
+  --secondary-color: #eee;
+  --highlight-color: #eee;
+  --font-color: #171717;
+  --label-color: rgb(85, 85, 85);
+  --soft-color: rgb(175, 175, 175);
+  --orange-color: #ef7521;
+  --red-color: #c3002f;
+  --yellow-color: #cc4100;
+  --green-color: #245d38;
+  --link-color: #3e8ed0;
+  --blue-color: #001970;
+  --teal-color: #35647e;
+  --purple-color: #9426fc;
+  --light-color: #dbdbdb;
+  --focus-border-color: #485fc7;
+  --focus-shadow-color: rgba(72, 95, 199, 0.25);
 }
 
-.colors {
-  background-color: whitesmoke;
+.event {
+  width: 100%;
+  padding: .15rem;
+  text-align: center;
+}
+
+.bg-transparent {
+  background-color: transparent;
+  color: var(--font-color);
+}
+
+.bg-primary {
+  background-color: var(--primary-color);
+  color: var(--font-color);
+}
+
+/* Colors to support */
+.bg-orange {
+  background-color: var(--orange-color);
+  color: var(--font-color);
+}
+
+.bg-red {
+  background-color: var(--red-color);
+  color: var(--font-color);
+}
+
+.bg-yellow {
+  background-color: var(--yellow-color);
+  color: var(--font-color);
+}
+
+.bg-green {
+  background-color: var(--green-color);
+  color: var(--font-color);
+}
+
+.bg-link {
+  background-color: var(--link-color);
+  color: var(--font-color);
+}
+
+.bg-blue {
+  background-color: var(--blue-color);
+  color: var(--font-color);
+}
+
+.bg-teal {
+  background-color: var(--teal-color);
+  color: var(--font-color);
+}
+
+.bg-purple {
+  background-color: var(--purple-color);
+  color: var(--font-color);
+}
+
+.bg-light {
+  background-color: var(--light-color);
+  color: var(--font-color);
 }
 
 .box {
@@ -239,27 +321,27 @@
 }
 
 .text-green {
-  color: var(--green);
+  color: var(--green-color);
 }
 
 .svg-green {
-  fill: var(--green);
+  fill: var(--green-color);
 }
 
 .text-red {
-  color: var(--red);
+  color: var(--red-color);
 }
 
 .svg-red {
-  fill: var(--red);
+  fill: var(--red-color);
 }
 
 .text-dark {
-  color: var(--dark);
+  color: var(--font-color);
 }
 
 .svg-dark {
-  fill: var(--dark);
+  fill: var(--secondary-color);
 }
 
 .text-bold {
@@ -267,19 +349,19 @@
 }
 
 .btn {
-  background-color: var(--white);
-  border: 1px solid var(--light);
+  background-color: var(--primary-color);
+  border: 1px solid var(--light-color);
   padding: 2px;
 }
 
 .btn-white {
-  border: 1px solid transparent;
+  border: 1px solid var(--primary-color);
   padding: 2px;
 }
 
 .fld {
-  background-color: var(--white);
-  border: 1px solid var(--light);
+  background-color: var(--primary-color);
+  border: 1px solid var(--light-color);
   padding: 2px;
 }
 
@@ -288,7 +370,7 @@
 }
 
 .bg-white {
-  background-color: var(--white);
+  background-color: var(--primary-color);
 }
 
 .corners {
@@ -324,6 +406,10 @@
   margin: 0;
 }
 
+.m-sm {
+  margin: .25rem;
+}
+
 .mb-none {
   margin-bottom: 0;
 }
@@ -337,7 +423,7 @@
 }
 
 .light-border {
-  border: 1px solid var(--light);
+  border: 1px solid var(--light-color);
 }
 
 .flex {
@@ -350,6 +436,11 @@
   flex-basis: 0;
 }
 
+.col-four {
+  flex: none;
+  width: 25%;
+}
+
 .flex-vert-center {
   align-items: center;
 }
@@ -360,6 +451,10 @@
 
 .flex-nowrap {
   flex-wrap: nowrap;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
 }
 
 .flex-justify-center {
@@ -416,8 +511,8 @@ export interface AppCalendarEvent {
   id: string;
   start: string;
   title: string;
-  subtitle: string;
-  color: string;
+  subtitle?: string;
+  color?: string;
 };
 
 type AppCalendarMonthNumber = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;

@@ -48,7 +48,9 @@
       </div>
       <hr style="margin-top: .75rem; margin-bottom: 1.25rem;">
 
-      <AppCalendar :events="events"
+      <AppCalendar 
+      style="padding: 1rem;;"
+      :events="events"
       :theme="darkTheme ? 'dark' : 'light'"
       @day-click="handleDayClick"
       @event-click="handleEventClick"
@@ -105,7 +107,33 @@ const darkTheme = ref(true);
 const reset = () => logs.value = [];
 const toggleTheme = () => darkTheme.value = !darkTheme.value;
 
-const events: Ref<AppCalendarEvent[]> = ref([]);
+const getDayOfMonth = ({ plus, minus }: { plus?: number, minus?: number }) => {
+  const today = new Date();
+  const dt = new Date(today.getFullYear(), today.getMonth(), today.getDate()) 
+
+  if (plus) {
+    dt.setDate(plus);
+  } else if (minus) {
+    dt.setMonth(dt.getMonth() + 1);
+    dt.setDate(dt.getDate() - minus);
+  }
+
+  return dt;
+};
+
+const events: Ref<AppCalendarEvent[]> = ref([
+  {
+    id: 'abc',
+    start: getDayOfMonth({ plus: 3 }).toJSON(),
+    title: 'First event of the month!'
+  },
+  {
+    id: 'def',
+    start: getDayOfMonth({ minus: 5 }).toJSON(),
+    title: 'Another important event!'
+  }
+]);
+
 
 const handleDayClick = (e: Date) => logs.value.push(`Day click: ${JSON.stringify(e)}`);
 const handleEventClick = (e: AppCalendarEvent) => logs.value.push(`Event click: ${JSON.stringify(e)}`);
