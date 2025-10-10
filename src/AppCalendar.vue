@@ -788,8 +788,6 @@ const schedule = computed(() => {
   // return ASC sorted array of dates with an array of the events for that day
   const todayString = adt.toJSON(new Date());
   const datestrings = [...new Set(sortedEvents.value.map(evt => adt.toJSON(adt.fromString(evt.start))))].filter(str => str > todayString);
-  console.log('events', props.events);
-  console.log('datestrings', datestrings);
 
   const sch = datestrings.map(dtstr => {
     const date = adt.fromString(dtstr);
@@ -802,8 +800,6 @@ const schedule = computed(() => {
       events,
     };
   });
-
-  console.log('sch', sch)
 
   return sch;
 });
