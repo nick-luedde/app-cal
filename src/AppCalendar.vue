@@ -101,7 +101,8 @@
           @keydown.stop="handleDayKeydown($event, day)">
           <p class="m-none p-1 has-text-right"
             style="user-select: none;">
-            <span :class="{ 'event bg-teal': day.getTime() === today.getTime() }">
+            <span class="display-inline-flex p-sm m-sm"
+              :class="{ 'bg-teal bdr-rad-sm': day.getTime() === today.getTime() }">
               {{ day.getDate() }}
             </span>
           </p>
@@ -141,7 +142,8 @@
           @keydown.stop="handleMonthKeydown($event, num)">
           <p class="m-none p-1 has-text-right"
             style="user-select: none;">
-            <span :class="{ 'event bg-teal': area.year === today.getFullYear() && Number(num) === today.getMonth() }">
+            <span class="display-inline-flex p-sm m-sm"
+              :class="{ 'bg-teal bdr-rad-sm': area.year === today.getFullYear() && Number(num) === today.getMonth() }">
               {{ month }}
             </span>
           </p>
@@ -252,6 +254,14 @@
   --alt-font-color: #fff;
   --focus-border-color: #485fc7;
   --focus-shadow-color: rgba(72, 95, 199, 0.25);
+}
+
+.display-inline-flex {
+  display: inline-flex;
+}
+
+.bdr-rad-sm {
+  border-radius: 3px;
 }
 
 .event {
