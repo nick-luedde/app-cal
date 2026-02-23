@@ -138,8 +138,8 @@
           :key="month"
           class="col-four m-none p-none light-border action"
           tabindex="0"
-          @click="handleMonthClick(num)"
-          @keydown.stop="handleMonthKeydown($event, num)">
+          @click="handleMonthClick(Number(num) as AppCalendarMonthNumber)"
+          @keydown.stop="handleMonthKeydown($event, Number(num) as AppCalendarMonthNumber)">
           <p class="m-none p-1 has-text-right"
             style="user-select: none;">
             <span class="display-inline-flex p-sm m-sm"
@@ -149,7 +149,7 @@
           </p>
           <article>
 
-            <div v-for="evt in getEventsByMonth(area.year, num)"
+            <div v-for="evt in getEventsByMonth(area.year, Number(num) as AppCalendarMonthNumber)"
               class="event action"
               :class="evt.color || 'bg-blue'"
               style="width: 100%; height: auto; white-space: pre-wrap;"
@@ -505,9 +505,9 @@
 </style>
 
 <script setup lang="ts">
-import { defineProps, defineEmits, ref, computed, reactive, nextTick, watch } from "vue";
+import { computed, reactive, watch } from "vue";
 
-import type { Ref, PropType } from "vue";
+import type { PropType } from "vue";
 import { useRouter } from "vue-router";
 
 interface AppCalendarAreaState {
