@@ -11,7 +11,7 @@ Here's a basic example of using the file:
 ```html
 <template>
   <AppCalendar 
-    style="padding: 1rem;;"
+    style="padding: 1rem;"
     :events="events"
     :theme="darkTheme ? 'dark' : 'light'"
     @day-click="handleDayClick"
